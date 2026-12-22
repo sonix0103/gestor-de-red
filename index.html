@@ -58,12 +58,12 @@ footer{border-top:1px solid var(--linea);padding:26px 0;color:var(--tenue);font-
 <script>
 const VENTA = {
   whatsapp: "",                 // tu número con código de país, solo cifras, p. ej. "5215512345678"
-  correo:   "",                 // p. ej. "ventas@tucorreo.com"
+  correo:   "lhernandezsilva3@gmail.com",
   telegram: "",                 // tu usuario de Telegram sin @
   precios: [                    // deja "" en precio para que salga «Consultar»
-    {nombre:"Mensual",       precio:"", nota:"Pagas mes a mes"},
-    {nombre:"Anual",         precio:"", nota:"Dos meses gratis", destacado:true},
-    {nombre:"Para siempre",  precio:"", nota:"Un solo pago"}
+    {nombre:"Mensual",       precio:"10 USD", nota:"Pagas mes a mes"},
+    {nombre:"Anual",         precio:"100 USD", nota:"Dos meses gratis", destacado:true},
+    {nombre:"Para siempre",  precio:"250 USD", nota:"Un solo pago, actualizaciones incluidas"}
   ]
 };
 </script>
@@ -180,7 +180,7 @@ const VENTA = {
   const c=[];
   if(VENTA.whatsapp)c.push(`<a class="btn pri" href="https://wa.me/${encodeURIComponent(VENTA.whatsapp)}?text=${encodeURIComponent("Hola, me interesa el Gestor de RED")}">Escribir por WhatsApp</a>`);
   if(VENTA.telegram)c.push(`<a class="btn sec" href="https://t.me/${encodeURIComponent(VENTA.telegram)}">Telegram</a>`);
-  if(VENTA.correo)c.push(`<a class="btn sec" href="mailto:${encodeURIComponent(VENTA.correo)}?subject=${encodeURIComponent("Gestor de RED")}">${esc(VENTA.correo)}</a>`);
+  if(VENTA.correo)c.push(`<a class="btn sec" href="mailto:${esc(VENTA.correo)}?subject=${encodeURIComponent("Gestor de RED")}">${esc(VENTA.correo)}</a>`);
   document.getElementById("contacto").innerHTML=c.join(" ");
 })();
 </script>
