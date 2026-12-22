@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor de RED — el programa para llevar tu red WISP con MikroTik y Ubiquiti</title>
+<meta name="description" content="Programa de Windows para redes WISP: mapa, clientes, señal, pérdida, vigilancia automática y cambios con vuelta atrás. Prueba gratis 15 días.">
+<style>
+:root{--fondo:#0d131a;--panel:#141d27;--linea:#24313f;--texto:#e6edf3;--tenue:#8b9bab;--azul:#2f81f7;--verde:#3fb950;--ambar:#d29922}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.55}
+a{color:#58a6ff}
+.ancho{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--linea);background:#0b1016}
+header .ancho{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:9px}
+.logo i{display:inline-block;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2f81f7,#3fb950)}
+nav a{color:var(--tenue);text-decoration:none;margin-left:18px;font-size:14px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:16px}
+.pri{background:var(--azul);color:#fff}.pri:hover{background:#4a93f8}
+.sec{border:1px solid var(--linea);color:var(--texto)}
+.hero{padding:70px 0 50px;text-align:center}
+.hero h1{font-size:42px;line-height:1.15;margin:0 0 16px}
+.hero p{font-size:19px;color:var(--tenue);max-width:760px;margin:0 auto 28px}
+.mini{font-size:13px;color:var(--tenue)}
+section{padding:46px 0;border-top:1px solid var(--linea)}
+h2{font-size:30px;margin:0 0 8px;text-align:center}
+.intro{text-align:center;color:var(--tenue);max-width:720px;margin:0 auto 30px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tarj{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:18px}
+.tarj h3{margin:6px 0 6px;font-size:17px}
+.tarj p{margin:0;color:var(--tenue);font-size:14.5px}
+.ico{font-size:24px}
+.dolor{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dolor div{background:var(--panel);border-left:3px solid var(--ambar);padding:12px 16px;border-radius:6px}
+.dolor b{display:block}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.pasos .tarj::before{counter-increment:p;content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--azul);font-weight:700}
+.caso{background:linear-gradient(135deg,#132235,#141d27);border:1px solid #23415f;border-radius:12px;padding:22px 26px;max-width:820px;margin:0 auto}
+.caso p{margin:6px 0}
+.precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:0 auto}
+.precio{text-align:center}
+.precio .num{font-size:30px;font-weight:700;margin:8px 0}
+.dest{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
+details{background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:12px 16px;margin:10px auto;max-width:820px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--tenue);margin:8px 0 0}
+ul.req{max-width:760px;margin:0 auto;color:var(--tenue)}
+ul.req li{margin:6px 0}
+footer{border-top:1px solid var(--linea);padding:26px 0;color:var(--tenue);font-size:13px;text-align:center}
+.oculto{display:none}
+@media(max-width:640px){.hero h1{font-size:30px}nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ DATOS DEL VENDEDOR: cambia solo esto ============ -->
+<script>
+const VENTA = {
+  whatsapp: "",                 // tu número con código de país, solo cifras, p. ej. "5215512345678"
+  correo:   "",                 // p. ej. "ventas@tucorreo.com"
+  telegram: "",                 // tu usuario de Telegram sin @
+  precios: [                    // deja "" en precio para que salga «Consultar»
+    {nombre:"Mensual",       precio:"", nota:"Pagas mes a mes"},
+    {nombre:"Anual",         precio:"", nota:"Dos meses gratis", destacado:true},
+    {nombre:"Para siempre",  precio:"", nota:"Un solo pago"}
+  ]
+};
+</script>
+<!-- ============================================================== -->
+
+<header><div class="ancho">
+  <div class="logo"><i></i>Gestor de RED</div>
+  <nav><a href="#funciones">Funciones</a><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+</div></header>
+
+<div class="hero"><div class="ancho">
+  <h1>Toda tu red WISP en una sola ventana</h1>
+  <p>Mapa, clientes, señal, pérdida, consumo y vigilancia de día y de noche para redes con <b>MikroTik</b> y <b>Ubiquiti</b>. Encuentra el problema antes de que te llame el cliente y arréglalo sin miedo a dejar a nadie sin servicio.</p>
+  <a class="btn pri" href="https://github.com/sonix0103/gestor-de-red/releases/latest/download/Instalar-Gestor-de-RED.exe">Descargar prueba gratis de 15 días</a>
+  <p class="mini" style="margin-top:12px">Windows 10 / 11 · sin tarjeta · sin registro · en español</p>
+</div></div>
+
+<section><div class="ancho">
+  <h2>¿Te suena?</h2>
+  <p class="intro">Lo que vive cada día quien lleva una red de barrio.</p>
+  <div class="dolor">
+    <div><b>«No me funciona el internet»</b>…y tienes que entrar antena por antena para saber si es señal, pérdida, el AP o la casa del cliente.</div>
+    <div><b>Se cayó algo a las 3 de la mañana</b>…y te enteras cuando te llaman a las 8.</div>
+    <div><b>Miedo a tocar un AP</b>…porque un cambio de frecuencia mal hecho deja a medio barrio sin conexión y hay que subir al poste.</div>
+    <div><b>Una antena cambió de IP</b>…y ya no sabes ni dónde está.</div>
+  </div>
+</div></section>
+
+<section id="funciones"><div class="ancho">
+  <h2>Qué hace el Gestor de RED</h2>
+  <p class="intro">Pensado y probado en una red WISP real, todos los días.</p>
+  <div class="rejilla">
+    <div class="tarj"><div class="ico">⌖</div><h3>Mapa de toda la red</h3><p>Cada AP y cada cliente en el mapa, coloreados por señal y pérdida, con los sectores de cobertura de cada AP.</p></div>
+    <div class="tarj"><div class="ico">☰</div><h3>Ficha de cada cliente</h3><p>Señal, pérdida, consumo, expediente de 30 días, fotos y notas. Diagnóstico con un clic.</p></div>
+    <div class="tarj"><div class="ico">◷</div><h3>Vigilancia automática</h3><p>Revisa la red cada 20 minutos y aplica el arreglo más suave (DNS, radio del enlace). Si el corte es de tu proveedor, solo lo apunta.</p></div>
+    <div class="tarj"><div class="ico">↺</div><h3>Cambios con vuelta atrás</h3><p>Cambia la frecuencia de un AP o mueve un cliente: si algo sale mal, el propio equipo vuelve solo a como estaba.</p></div>
+    <div class="tarj"><div class="ico">🌙</div><h3>Los que peor están</h3><p>Cada noche ordena a los clientes de peor a mejor y te dice quién está empeorando y quién satura su AP.</p></div>
+    <div class="tarj"><div class="ico">⚡</div><h3>Incidentes y disponibilidad</h3><p>Cada caída queda apuntada sola: cuánto duró, a quién afectó y la causa probable. Disponibilidad del mes.</p></div>
+    <div class="tarj"><div class="ico">📱</div><h3>Desde el teléfono</h3><p>Página del móvil con «Alinear» en vivo para orientar antenas, y avisos y órdenes por Telegram.</p></div>
+    <div class="tarj"><div class="ico">◉</div><h3>Frecuencias e interferencia</h3><p>Escáner de frecuencias, plan de la torre, ocupación del canal e interferencia por horas.</p></div>
+    <div class="tarj"><div class="ico">⤓</div><h3>Copias de todo</h3><p>Copia diaria de la configuración de los equipos y de las antenas de los clientes, con lo que cambió.</p></div>
+    <div class="tarj"><div class="ico">✉</div><h3>Mensajes a clientes</h3><p>Avisos de corte, mantenimiento o vuelta del servicio listos para enviar por WhatsApp.</p></div>
+    <div class="tarj"><div class="ico">⛨</div><h3>Seguridad</h3><p>Detecta servicios inseguros abiertos en equipos y antenas y los cierra (se puede deshacer).</p></div>
+    <div class="tarj"><div class="ico">⚿</div><h3>Usuarios</h3><p>Administrador y usuarios «solo ver» para tus técnicos. Nada de contraseñas de equipos: entra con llaves SSH.</p></div>
+  </div>
+</div></section>
+
+<section><div class="ancho">
+  <h2>Un caso real</h2>
+  <div class="caso">
+    <p><b>Una clienta con el 100 % de pérdida.</b> Su antena tenía buena señal, así que a simple vista «todo estaba bien».</p>
+    <p>El Gestor mostró que su antena solo conseguía <b>subir a 1 Mbps</b> y que el AP tenía <b>ruido alto</b>. Tras reiniciar su antena y activar el modo adecuado en el AP —con vuelta atrás automática por si algo fallaba— pasó en minutos a <b>0 % de pérdida y 58 Mbps</b>.</p>
+    <p class="mini">Sin subir al poste y sin dejar sin servicio al resto de clientes del AP.</p>
+  </div>
+</div></section>
+
+<section id="como"><div class="ancho">
+  <h2>Listo en 10 minutos</h2>
+  <p class="intro">Un asistente te guía la primera vez.</p>
+  <div class="pasos">
+    <div class="tarj"><h3>Instala</h3><p>Un instalador normal de Windows. No pide permisos de administrador.</p></div>
+    <div class="tarj"><h3>Da acceso</h3><p>El asistente te da, listas para copiar, las órdenes que crean un usuario con llave en tus MikroTik y Ubiquiti.</p></div>
+    <div class="tarj"><h3>Conecta tu router</h3><p>Pon la IP del router principal: el programa descubre tus planes, tus AP y tus clientes.</p></div>
+    <div class="tarj"><h3>Listo</h3><p>Coloca tus equipos en el mapa y deja que vigile la red por ti.</p></div>
+  </div>
+</div></section>
+
+<section id="precios"><div class="ancho">
+  <h2>Precios</h2>
+  <p class="intro">Pruébalo gratis 15 días con todo funcionando. Si te convence, elige tu licencia.</p>
+  <div class="precios" id="tablaPrecios"></div>
+  <p class="intro mini" style="margin-top:18px">Para comprar, envíanos el <b>código de equipo</b> que muestra el programa (Ajustes › Licencia) y te mandamos tu clave de activación.</p>
+  <p style="text-align:center" id="contacto"></p>
+</div></section>
+
+<section><div class="ancho">
+  <h2>Qué necesitas</h2>
+  <ul class="req">
+    <li>Una computadora con <b>Windows 10 u 11</b> (64 bits) en la misma red que tus equipos.</li>
+    <li>Un router principal <b>MikroTik</b> (RouterOS 6 o 7) que reparta las sesiones PPPoE o las direcciones de tus clientes.</li>
+    <li>Puntos de acceso y antenas <b>MikroTik</b> y/o <b>Ubiquiti airOS</b> (M y AC).</li>
+    <li>Acceso SSH a tus equipos (el asistente te dice cómo darlo).</li>
+  </ul>
+</div></section>
+
+<section id="preguntas"><div class="ancho">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿La prueba tiene límites?</summary><p>No. Durante 15 días funciona todo. Al terminar, el programa te pide la clave y tus datos se conservan.</p></details>
+  <details><summary>¿Mis datos salen de mi computadora?</summary><p>No. Todo se guarda en tu PC. Solo se conecta a internet para el mapa, para comprobar si hay versión nueva, para la prueba de velocidad de madrugada y para Telegram si lo activas.</p></details>
+  <details><summary>¿Necesito poner las contraseñas de mis equipos?</summary><p>No. El programa usa llaves SSH propias. Nunca guarda contraseñas de equipos ni de clientes.</p></details>
+  <details><summary>¿Y si un cambio sale mal?</summary><p>Los cambios delicados se hacen con vuelta atrás automática: si los clientes no vuelven o se pierde la conexión con el equipo, el propio equipo deshace el cambio en unos minutos.</p></details>
+  <details><summary>¿Recibo actualizaciones?</summary><p>Sí. El programa avisa cuando hay versión nueva y se actualiza encima sin perder datos ni licencia.</p></details>
+  <details><summary>¿Puedo usarlo en otra computadora?</summary><p>La licencia va ligada a una computadora. Si cambias de PC, te enviamos una clave nueva para el equipo nuevo.</p></details>
+  <details><summary>¿Qué pasa con el mapa?</summary><p>Usas tu propia clave de un proveedor de mapas (por ejemplo MapTiler, que tiene plan gratuito). Sin clave, el mapa funciona sin imagen de fondo.</p></details>
+</div></section>
+
+<div class="hero" style="padding:50px 0"><div class="ancho">
+  <h2>Pruébalo esta noche en tu red</h2>
+  <p>15 días gratis, sin compromiso.</p>
+  <a class="btn pri" href="https://github.com/sonix0103/gestor-de-red/releases/latest/download/Instalar-Gestor-de-RED.exe">Descargar prueba gratis</a>
+  <p class="mini" style="margin-top:10px"><a href="https://github.com/sonix0103/gestor-de-red/releases">Ver todas las versiones</a></p>
+</div></div>
+
+<footer><div class="ancho">
+  © 2026 Gestor de RED · MikroTik y Ubiquiti son marcas de sus respectivos dueños; este programa no está afiliado a ellas.<br>
+  Usa software libre (Qt, PySide6, Python); sus licencias van incluidas en el programa (Acerca de › Licencias de terceros).
+</div></footer>
+
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("tablaPrecios").innerHTML=VENTA.precios.map(p=>
+    `<div class="tarj precio ${p.destacado?"dest":""}"><h3>${esc(p.nombre)}</h3><div class="num">${p.precio?esc(p.precio):"Consultar"}</div><p>${esc(p.nota||"")}</p></div>`).join("");
+  const c=[];
+  if(VENTA.whatsapp)c.push(`<a class="btn pri" href="https://wa.me/${encodeURIComponent(VENTA.whatsapp)}?text=${encodeURIComponent("Hola, me interesa el Gestor de RED")}">Escribir por WhatsApp</a>`);
+  if(VENTA.telegram)c.push(`<a class="btn sec" href="https://t.me/${encodeURIComponent(VENTA.telegram)}">Telegram</a>`);
+  if(VENTA.correo)c.push(`<a class="btn sec" href="mailto:${encodeURIComponent(VENTA.correo)}?subject=${encodeURIComponent("Gestor de RED")}">${esc(VENTA.correo)}</a>`);
+  document.getElementById("contacto").innerHTML=c.join(" ");
+})();
+</script>
+</body>
+</html>
